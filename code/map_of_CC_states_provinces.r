@@ -6,8 +6,11 @@ library(tmap)
 
 source('code/reading_datafiles_without_users.r')
 
+# Regions where a CC site was created but where no data has ever been submitted
+regionsToExclude = c('AK', 'NL', 'OR', 'TX', 'AR', 'MS', 'IN', 'KY')
+
 # States with CC sites
-states = unique(sites$Region)
+states = unique(sites$Region[!sites$Region %in% regionsToExclude])
 #states <- c("NC", "MA", "MD", "CT", "MI", "ON", "VA", "SC", "TN", "NY",
 #            "GA", "CA", "OR", "UT", "ME", "OH", "WI", "DC", "TX", "RI", "PA", "MO", "IA", "MN", "AK",
 #            "AR", "WV", "IN", "NJ", "KY", "AB", "NV", "AL", "NH", "NM")
@@ -58,5 +61,5 @@ cc_map <- tm_shape(cc_sites, bbox = map_bbox) +
 
 cc_map
 # Save map as PDF
-tmap_save(cc_map, "figs/states_provs_CC_sites_2024.pdf")
+tmap_save(cc_map, "figs/states_provs_CC_sites_2026.pdf")
 
